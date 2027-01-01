@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Cyber Shield | Banking Security</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: #edf4ff;
+}
+header { margin-bottom: 25px; }
+h1 { color: #56a5ff; font-size: 25px; }
+.subtitle { color: #94a9c3; }
+.status {
+  background: #103326;
+  color: #5ae2a0;
+  padding: 12px;
+  border-radius: 9px;
+  margin-bottom: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card {
+  background: #122238;
+  border: 1px solid #263c56;
+  border-radius: 12px;
+  padding: 16px;
+}
+.card p { color: #9bb0c9; font-size: 13px; }
+.number { font-size: 27px; font-weight: bold; }
+section { margin-top: 25px; }
+button {
+  background: #1879dc;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: white;
+  font-weight: bold;
+}
+#events { line-height: 1.8; color: #b7c8de; }
+.note { color: #8197b0; font-size: 12px; }
+@media(max-width:360px) {
+  body { padding: 12px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛡 AI CYBER SHIELD</h1>
+  <div class="subtitle">Banking Security Intelligence v0.1</div>
+</header>
+
+<div class="status">● DEMO SYSTEM — ALL SYSTEMS OPERATIONAL</div>
+
+<div class="grid">
+  <div class="card">
+    <p>Monitored Transactions</p>
+    <div class="number" id="transactions">0</div>
+  </div>
+  <div class="card">
+    <p>Suspicious Transactions</p>
+    <div class="number" id="suspicious">0</div>
+  </div>
+  <div class="card">
+    <p>Detected Threats</p>
+    <div class="number" id="threats">0</div>
+  </div>
+  <div class="card">
+    <p>Simulated Blocks</p>
+    <div class="number" id="blocked">0</div>
+  </div>
+</div>
+
+<section class="card">
+  <h3>Security Intelligence</h3>
+  <p id="aiStatus">Demo monitoring is ready.</p>
+  <button onclick="simulate()">Run security simulation</button>
+  <p class="note">Synthetic data only. No real banking connections.</p>
+</section>
+
+<section class="card">
+  <h3>Security Event History</h3>
+  <div id="events">Waiting for security events...</div>
+</section>
+
+<script>
+let transactions = 0;
+let suspicious = 0;
+let threats = 0;
+let blocked = 0;
+
+function simulate() {
+  transactions++;
+  const attack = Math.random() > 0.55;
+
+  if (attack) {
+    suspicious++;
+    threats++;
+    blocked++;
+    document.getElementById("aiStatus").textContent =
+      "Suspicious activity detected and simulated block recorded.";
+    addEvent("⚠ Suspicious transaction detected — simulated block");
+  } else {
+    document.getElementById("aiStatus").textContent =
+      "Transaction passed demo security checks.";
+    addEvent("✓ Normal transaction passed demo checks");
+  }
+
+  document.getElementById("transactions").textContent = transactions;
+  document.getElementById("suspicious").textContent = suspicious;
+  document.getElementById("threats").textContent = threats;
+  document.getElementById("blocked").textContent = blocked;
+}
+
+function addEvent(message) {
+  const events = document.getElementById("events");
+  if (events.textContent === "Waiting for security events...") {
+    events.textContent = "";
+  }
+  const line = document.createElement("div");
+  line.textContent = new Date().toLocaleTimeString() + " — " + message;
+  events.prepend(line);
+}
+</script>
+</body>
+</html>
