@@ -1,0 +1,22 @@
+ai-cyber-shield/
+│
+├── README.md
+│
+├── dashboard/
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+│
+├── security_engine/
+│   ├── detector.py
+│   ├── risk_scoring.py
+│   └── response_engine.py
+│
+├── ai_engine/
+│   ├── anomaly_detection.py
+│   └── model_validation.py
+│
+├── policies/
+│   └── response_policy.yaml
+│
+└── tests/
